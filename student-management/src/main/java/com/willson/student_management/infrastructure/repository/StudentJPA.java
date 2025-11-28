@@ -1,7 +1,9 @@
 package com.willson.student_management.infrastructure.repository;
 
-import com.willson.student_management.infrastructure.entity.Student;
+import com.willson.student_management.infrastructure.entity.StudentEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface StudentJPA extends JpaRepository<Student, Long> {
+import java.util.UUID;
+
+public interface StudentJPA extends JpaRepository<StudentEntity, UUID> {
 }
