@@ -3,11 +3,13 @@ package com.willson.student_management.infrastructure.repository;
 import com.willson.student_management.domain.model.Student;
 import com.willson.student_management.domain.repository.StudentRepository;
 import com.willson.student_management.infrastructure.entity.StudentEntity;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class StudentRepositoryImpl implements StudentRepository {
     private final StudentJPA jpa;
 
@@ -39,6 +41,11 @@ public class StudentRepositoryImpl implements StudentRepository {
     @Override
     public void deleteById(UUID id) {
         jpa.deleteById(id);
+    }
+
+    @Override
+    public boolean existById(UUID id) {
+        return jpa.existsById(id);
     }
 
     private Student toDomain(StudentEntity e) {

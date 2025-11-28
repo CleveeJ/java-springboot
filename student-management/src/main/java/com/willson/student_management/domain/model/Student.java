@@ -18,6 +18,14 @@ public class Student {
         TanggalLahir = tanggalLahir;
     }
 
+    public Student(String NIM, String namaDepan, String namaBelakang, LocalDate tanggalLahir) {
+        this.id = null;
+        this.NIM = NIM;
+        NamaDepan = namaDepan;
+        NamaBelakang = namaBelakang;
+        TanggalLahir = tanggalLahir;
+    }
+
     public UUID getId() {
         return id;
     }

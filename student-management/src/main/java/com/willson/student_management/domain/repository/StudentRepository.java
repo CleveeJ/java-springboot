@@ -14,4 +14,6 @@ public interface StudentRepository {
     Student save(Student student);
 
     void deleteById(UUID id);
+
+    boolean existById(UUID id);
 }
