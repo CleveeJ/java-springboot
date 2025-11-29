@@ -8,16 +8,17 @@ import java.util.UUID;
 public class StudentResponse {
     private UUID id;
     private String NIM;
-    private String NamaDepan;
-    private String NamaBelakang;
+    private String NamaLengkap;
     private LocalDate TanggalLahir;
 
     public StudentResponse(Student s) {
         this.id = s.getId();
         this.NIM = s.getNIM();
-        NamaDepan = s.getNamaDepan();
-        NamaBelakang = s.getNamaBelakang();
-        TanggalLahir = s.getTanggalLahir();
+        String depan = s.getNamaDepan() != null ? s.getNamaDepan() : "";
+        String belakang = s.getNamaBelakang() != null ? s.getNamaBelakang() : "";
+
+        this.NamaLengkap = (depan + " " + belakang).trim();
+        this.TanggalLahir = s.getTanggalLahir();
     }
 
     public UUID getId() {
@@ -28,12 +29,8 @@ public class StudentResponse {
         return NIM;
     }
 
-    public String getNamaDepan() {
-        return NamaDepan;
-    }
-
-    public String getNamaBelakang() {
-        return NamaBelakang;
+    public String getNamaLengkap() {
+        return NamaLengkap;
     }
 
     public LocalDate getTanggalLahir() {

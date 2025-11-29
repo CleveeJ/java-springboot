@@ -13,6 +13,7 @@ public class StudentEntity {
     private UUID id;
     private String NIM;
     private String NamaDepan;
+    @Column(nullable = true)
     private String NamaBelakang;
     private LocalDate TanggalLahir;
 

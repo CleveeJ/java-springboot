@@ -43,14 +43,12 @@ public class StudentController {
 
     @PostMapping
     public StudentResponse create(@RequestBody @Valid SaveStudentRequest r){
-        Student s = new Student(r.getNIM(), r.getNamaDepan(), r.getNamaBelakang(), r.getTanggalLahir());
-        return new StudentResponse(saveS.execute(s));
+        return new StudentResponse(saveS.execute(r.toDomain(null)));
     }
 
     @PutMapping("/{id}")
     public StudentResponse update(@RequestBody @Valid SaveStudentRequest r, @PathVariable UUID id){
-        Student s = new Student(id, r.getNIM(), r.getNamaDepan(), r.getNamaBelakang(), r.getTanggalLahir());
-        return new StudentResponse(saveS.execute(s));
+        return new StudentResponse(saveS.execute(r.toDomain(id)));
     }
 
     @DeleteMapping("/{id}")
